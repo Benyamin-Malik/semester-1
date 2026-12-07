@@ -1,10 +1,10 @@
 
 -- W1
-SELECT m.membership,COUNT(t.trip_id) AS number_of_trips,SUM(t.cost) AS total_cost
+SELECT m.membership,COUNT(t.trip_id,) AS number_of_trips,SUM(ROUND(t.cost,2)) AS total_cost
 FROM members m JOIN trips t 
 ON m.member_id = t.member_id
 GROUP BY m.membership
-ORDER BY m.membership;
+ORDER BY number_of_trips DESC;
 
 -- W2
 SELECT m.first_name,m.last_name,COUNT(t.trip_id) AS number_of_trips
@@ -28,7 +28,8 @@ FROM stations s JOIN trips t
 On s.station_id=t.start_station
 WHERE t.start_time LIKE '2026-11%'
 GROUP BY s.name
-HAVING total_trips >5;
+HAVING total_trips >5
+ORDER BY total_trips DESC;
 
 -- W5
 SELECT m.last_name,SUM(ROUND(t.cost,3)) AS total_cost
