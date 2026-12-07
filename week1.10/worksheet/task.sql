@@ -15,6 +15,12 @@ ORDER BY number_of_trips DESC,m.Last_name ASC;
 
 
 -- W3
+SELECT t.trip_id,m.last_name,s.name,t.duration_mins
+FROM  trips t 
+JOIN stations s ON s.station_id = t.start_station
+JOIN members m ON m.member_id = t.member_id 
+WHERE duration_mins >60
+ORDER BY duration_mins DESC;
 
 -- W4
 
