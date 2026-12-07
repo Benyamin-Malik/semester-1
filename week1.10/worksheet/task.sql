@@ -23,7 +23,12 @@ WHERE duration_mins >60
 ORDER BY duration_mins DESC;
 
 -- W4
-
+SELECT s.name,COUNT(trip_id) AS total_trips
+FROM stations s JOIN trips t
+On s.station_id=t.start_station
+WHERE t.start_time LIKE '2026-11%'
+GROUP BY s.name
+HAVING total_trips >5;
 -- W5
 
 
