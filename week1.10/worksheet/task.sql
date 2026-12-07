@@ -31,6 +31,15 @@ GROUP BY s.name
 HAVING total_trips >5;
 -- W5
 
+SELECT m.last_name,SUM(ROUND(t.cost,3)) AS total_cost
+FROM  trips t 
+JOIN members m ON m.member_id = t.member_id
+JOIN bikes b ON b.bike_id = t.bike_id
+GROUP BY m.last_name
+HAVING total_cost >50;
+
+
+
 
 
 
