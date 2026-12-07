@@ -1,9 +1,11 @@
+
 -- W1
-SELECT m.membership,COUNT(m.membership) AS number_of_members,SUM(t.cost) AS total_cost
+SELECT m.membership,COUNT(t.trip_id) AS number_of_trips,SUM(t.cost) AS total_cost
 FROM members m JOIN trips t 
 ON m.member_id = t.member_id
 GROUP BY m.membership
 ORDER BY m.membership;
+
 -- W2
 SELECT m.first_name,m.last_name,COUNT(t.trip_id) AS number_of_trips
 FROM members m JOIN trips t
@@ -11,8 +13,6 @@ ON m.member_id = t.member_id
 GROUP BY m.first_name,m.last_name
 HAVING number_of_trips >10
 ORDER BY number_of_trips DESC,m.Last_name ASC;
-
-
 
 -- W3
 SELECT t.trip_id,m.last_name,s.name,t.duration_mins
@@ -29,15 +29,16 @@ On s.station_id=t.start_station
 WHERE t.start_time LIKE '2026-11%'
 GROUP BY s.name
 HAVING total_trips >5;
--- W5
 
+-- W5
 SELECT m.last_name,SUM(ROUND(t.cost,3)) AS total_cost
 FROM  trips t 
 JOIN members m ON m.member_id = t.member_id
 JOIN bikes b ON b.bike_id = t.bike_id
+WHERE b.bike_type ='electric'
 GROUP BY m.last_name
-HAVING total_cost >50;
-
+HAVING total_cost >50
+ORDER BY total_cost DESC;
 
 
 
