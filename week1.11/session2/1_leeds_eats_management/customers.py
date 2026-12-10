@@ -2,7 +2,8 @@
 
 Main tables: customers, orders, reviews, restaurants.
 """
-
+import sqlite3
+conn=sqlite3.connect("leeds_eats.db")
 # You can use this in the form: ask_int("Please enter the customer id: ") and it will gather the user input safely for you
 from db import ask_int
 
@@ -13,7 +14,15 @@ def find_customer(conn):
     Asks for an email and shows that customer's ID, name, postcode, phone
     and the date they joined. If nobody has that email, says so.
     """
-    print("Not written yet.")
+
+email_ask =input("please enter your email in the form john.doe@post.net:")
+query= "SELECT email,customer_id,name,postcode,phone,joined_date FROM customers WHERE email=?;"
+Row =conn.execute(query,(email_ask,)).fetchone()
+if Row == None:
+  print("Not written yet.")
+else:
+    for row in Row:
+        print(row)
 
 
 def customer_order_history(conn):
