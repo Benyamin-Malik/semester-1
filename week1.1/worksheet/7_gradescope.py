@@ -2,4 +2,4 @@
 
 print(50)
 print(-21)
-print("that is not a number")
+print("That is not a number")
