@@ -6,6 +6,8 @@ Ans_2=-3*7
 #Ans_2=-21
 Ans_3=print("that is not a number")
 
-
+print (Ans_1)
+print (Ans_2)
+print (Ans_3)
 
 
